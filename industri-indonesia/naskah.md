@@ -1,5 +1,5 @@
 # Naskah: Industri Indonesia dalam Angka — Apa Artinya bagi Rakyat?
-Suara: (dipilih setelah naskah disetujui) · model eleven_v4 · bahasa Indonesia · 1 klip per adegan
+Suara: Briand Roy - Warm Indonesian Narrator (Is6KfMvNB9qAHfDCftPx) · model eleven_v4 · bahasa Indonesia · 1 klip per adegan
 
 | # | Adegan (yang terlihat) | Kalimat VO | ±detik |
 |---|---|---|---|
@@ -10,3 +10,15 @@ Suara: (dipilih setelah naskah disetujui) · model eleven_v4 · bahasa Indonesia
 | 5 | Kolase figur pekerja, pelaku UMKM, petani, anak muda; kamera naik di atas kawasan industri; bendera Merah Putih berkibar; INDUSTRI KUAT · RAKYAT SEJAHTERA · INDONESIA MAJU! + logo Kemenperin | Karena industri yang kuat bukan hanya tentang besarnya produksi. Tetapi tentang pekerjaan, kesejahteraan, dan masa depan bangsa. [confident] Industri Indonesia tumbuh, rakyat harus ikut maju! | 11 |
 
 Total ±57–60 detik (dengan jeda antaradegan).
+
+## Hasil suara (ElevenLabs)
+| Klip | Durasi | Mulai di video |
+|---|---|---|
+| vo-01.mp3 | 11,3 dtk | 0,3 |
+| vo-02.mp3 | 15,2 dtk | 12,3 |
+| vo-03.mp3 | 11,3 dtk | 28,2 |
+| vo-04.mp3 | 12,4 dtk | 40,1 |
+| vo-05.mp3 | 11,7 dtk | 53,1 |
+
+Total video 68,2 dtk (termasuk penutup logo ±3 dtk). Musik latar: tidak dipakai. Efek suara: paket bonus Motion Format.
+Logo: Wikimedia Commons, "Logo of the Ministry of Industries of the Republic of Indonesia.svg" (domain publik).
