@@ -53,6 +53,16 @@
 .potret canvas{width:380px;height:380px;border-radius:50%;box-shadow:0 0 0 6px #fff,0 0 0 12px rgba(255,209,102,.9),0 18px 40px rgba(0,0,0,.5);background:var(--l2)}
 .potret .cap{text-align:center;margin-top:20px;font:800 44px/1 var(--fj);color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.8),0 0 16px rgba(0,0,0,.6)}
 .potret:nth-child(1){left:110px;top:430px}.potret:nth-child(2){left:590px;top:430px}.potret:nth-child(3){left:110px;top:880px}.potret:nth-child(4){left:590px;top:880px}
+#menteri{position:absolute;inset:0;z-index:11;opacity:0;color:#fff;text-align:center;background:radial-gradient(ellipse 80% 48% at 50% 44%,rgba(24,14,6,.8),rgba(24,14,6,.55) 60%,rgba(24,14,6,.15))}
+#menteri .kep{position:absolute;left:0;right:0;top:262px;font:600 32px/1 var(--fm);letter-spacing:.08em;color:var(--alir);text-transform:uppercase}
+#menteri .foto{position:absolute;left:310px;top:330px;width:460px;height:460px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 7px #fff,0 0 0 15px rgba(255,209,102,.95),0 0 60px rgba(255,209,102,.55),0 24px 50px rgba(0,0,0,.55);opacity:0}
+#menteri .foto img{width:100%;height:100%;display:block}
+#menteri .nama{position:absolute;left:0;right:0;top:845px;font:900 92px/1 var(--fj);letter-spacing:-.01em;opacity:0;text-shadow:0 3px 3px rgba(0,0,0,.55),0 0 22px rgba(0,0,0,.45)}
+#menteri .jab{position:absolute;left:0;right:0;top:952px;font:600 34px/1 var(--fm);letter-spacing:.04em;color:rgba(255,255,255,.9);text-transform:uppercase;opacity:0}
+#menteri .aks{position:absolute;left:110px;right:110px;top:1015px;padding:16px 0 18px;white-space:nowrap;font:900 62px/1 var(--fj);color:#2a1a08;background:var(--ta);border-radius:14px;box-shadow:0 0 40px rgba(255,209,102,.6);transform-origin:50% 50%;opacity:0}
+#menteri .p{position:absolute;left:90px;right:90px;font:800 44px/1.12 var(--fj);opacity:0;text-shadow:0 2px 3px rgba(0,0,0,.8),0 0 16px rgba(0,0,0,.6)}
+#menteri .p b{color:var(--tb)}
+#menteri .p1{top:1140px}#menteri .p2{top:1262px}
 #akhir{position:absolute;inset:0;z-index:20;opacity:0;background:radial-gradient(ellipse 90% 70% at 50% 46%,#fffaf0 0%,#f6ead6 70%,#ead8bb 100%)}
 #akhir img{position:absolute;left:90px;top:780px;width:900px}
 #akhir .garis{position:absolute;left:90px;top:1100px;width:900px;height:6px;background:linear-gradient(90deg,#d8262e 0 50%,#ffffff 50% 100%);box-shadow:0 1px 4px rgba(0,0,0,.2);transform-origin:0 50%}
@@ -73,6 +83,9 @@
   <div class="n"><small>±</small><span id="nAngka">0</span>%</div><div class="k">Kontribusi terhadap<br>PDB Nasional</div><div class="src">Sumber: BPS · 2025 (19,07%)</div></div>
 <div id="rumus" class="ov"><div class="s">INDUSTRI =</div><div>KESEMPATAN KERJA</div><div><span class="o">+</span> PELUANG USAHA</div><div><span class="o">+</span> KESEJAHTERAAN</div></div>
 <div id="nilaiKata" class="ov"><div>Produktif.</div><div>Inovatif.</div><div>Berkelanjutan.</div><div>Kompetitif.</div></div>
+<div id="menteri"><div class="kep">Upaya Kementerian Perindustrian</div><div class="foto"><img id="fotoMenteri" src="assets/gambar/m-sarmuji.jpg" alt="M. Sarmuji"></div>
+  <div class="nama">M. SARMUJI</div><div class="jab">Menteri Perindustrian RI</div><div class="aks">AKSELERATOR INDUSTRI</div>
+  <div class="p p1">Kawasan Industri<br><b>→ Proyek Strategis Nasional</b></div><div class="p p2">Hilirisasi <b>→ hingga Produk Jadi</b></div></div>
 <div id="kolase"></div>
 <div id="tutup" class="ov"><div>INDUSTRI KUAT</div><div>RAKYAT SEJAHTERA</div><div class="m">INDONESIA MAJU!</div></div>
 <div id="akhir"><img id="logo" src="assets/gambar/logo-kemenperin.png" alt="Kementerian Perindustrian Republik Indonesia"><div class="garis"></div><div class="src">Sumber data: Badan Pusat Statistik (BPS), 2025</div></div>
@@ -443,7 +456,7 @@ const AZ_D=47*DEG,EL_D=30*DEG,ARAH=new THREE.Vector3(Math.sin(AZ_D)*Math.cos(EL_
 const KD_KUNCI=[[0,[6.3,1.0,7.6],7.2],[2.05,[6.9,1.0,8.1],10.5],[4.4,[9.6,1.2,9.6],25],[6.1,[-11.5,2.2,-11.5],33],[11.0,[-14.2,1.5,-14.6],26.5],[12.6,[-30,3,-30],82],
   [16.8,[-38,3,-36],92],[22.2,[-36,3,-31],96],[23.7,[-24,2,-26],78],[27.7,[-22,2,-23],74],[30.9,[-3,1,-5.5],22],[33.6,[-2.6,1,-6],20],[34.7,[-13.5,1,8.4],19],[35.7,[-14,1,8.6],18.5],
   [36.6,[-41,1,9],23],[37.4,[-40,1,9.5],22],[39.3,[-16,2,0],54],[40.5,[-16,2,0],55],[42.6,[-14,1.2,-19],22],[44.0,[-15,1.5,-16],24],[45.0,[-14,2,-14],32],[46.2,[-17,3,-17],48],
-  [49.5,[-19,3,-19],56],[50.7,[5.5,1.2,6.5],27],[52.8,[5,1.2,5.5],25],[57.4,[-8,4,-7],60],[61.4,[-9,4,-8],64],[64.6,[3.4,13.6,1.3],26],[68.2,[3.4,14,1.3],28]];
+  [49.5,[-19,3,-19],56],[50.7,[5.5,1.2,6.5],27],[52.8,[5,1.2,5.5],25],[54.6,[-26,3,-26],84],[65.2,[-31,3,-29],96],[70.0,[-8,4,-7],60],[74.0,[-9,4,-8],64],[77.2,[3.4,13.6,1.3],26],[80.8,[3.4,14,1.3],28]];
 const halus=k=>k*k*k*(k*(k*6-15)+10),_v=new THREE.Vector3();
 function cariKunci(K,t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;return[K[i],K[i+1],K[i]===K[i+1]?1:clamp((t-K[i][0])/(K[i+1][0]-K[i][0]))];}
 // gerak antar-kunci: ease-in-out lembut, tapi tidak berhenti total di kunci tengah (campur linear 35%)
@@ -480,11 +493,12 @@ tanda({big:1,am:1,t:'Kendaraan',s:'lini perakitan motor',p:[-13,2.4,L3z-1.0],o:[
 /* =====================================================================================================
    ADEGAN 2–5 · dunia yang sama, kamera berpindah. Detik dari waktu kata VO (kata.js).
    ===================================================================================================== */
-const A2=12.3,A3=28.2,A4=40.1,A5=53.1;   // VO mulai
+const A2=12.3,A3=28.2,A4=40.1,A4B=53.1,A5=65.7;   // VO mulai
 const W2={angka:[16.75,22.2],hitung:[18.6,19.9],peran:[23.6,24.8,26.6],peranHabis:28.0,
   rumus:[31.5,32.9,34.3,39.0],rumusHabis:40.0,kerja:[32.7,34.3],umkm:[34.3,36.0],tani:[36.1,37.6],rantai:[37.5,39.6],
   nilai:[43.06,44.02,45.38,46.6],nilaiHabis:48.3,holo:[43.9,48.6],atapTurun:[45.0,45.9],peta:[46.2,49.7],balik:[48.6,51.2],
-  kolase:[57.55,58.55,59.6,60.5],kolaseHabis:61.6,bendera:[61.5,64.2],tutup:[61.55,62.35,64.2],akhir:[65.0,65.8],dur:68.2};
+  menteri:[53.4,65.2],foto:54.05,nama:55.05,aksel:57.4,poin:[59.1,62.7],
+  kolase:[70.15,71.15,72.2,73.1],kolaseHabis:74.2,bendera:[74.1,76.8],tutup:[74.15,74.95,76.8],akhir:[77.6,78.4],dur:80.8};
 
 /* --- tekstur tambahan --- */
 const tSawah=teksturK(256,256,(x,w,h,r)=>{x.fillStyle='#6f9a46';x.fillRect(0,0,w,h);for(let j=0;j<h;j+=8){x.fillStyle=j%16?'#7fae50':'#5f8a3a';x.fillRect(0,j,w,4);}
@@ -684,13 +698,14 @@ const KOLASE=[['Pekerja',PORTRET_PEKERJA,[0,1.45,0]],['Pelaku UMKM',UMKM.ibu,[0,
   const el=mk('div','potret',$('#kolase'));const c=mk('canvas','',el);c.width=c.height=380;mk('div','cap',el,n);return{el,c,x:c.getContext('2d'),o,d};});
 const _vk=new THREE.Vector3();
 function gambarKolase(t){const[a]=W2.kolase,hb=W2.kolaseHabis;const on=t>a-.1&&t<hb+.6;$('#kolase').style.display=on?'block':'none';if(!on)return false;
+  PEJALAN.forEach(P=>P.o.visible=false);const visL=LALU.map(L=>L.o.visible);LALU.forEach(L=>L.o.visible=false);
   KOLASE.forEach((K,i)=>{const k=E.back(seg(t,W2.kolase[i],W2.kolase[i]+.45)),h=1-E.io(seg(t,hb,hb+.5));K.el.style.opacity=Math.min(1,k*2)*h;K.el.style.transform=`scale(${.6+.4*k-(1-h)*.3})`;
     if(k<=0||h<=0)return;K.o.updateMatrixWorld(true);_vk.set(0,0,0);K.o.localToWorld(_vk);_vk.add(new THREE.Vector3(...K.d));
     const hh=2.4+.25*Math.sin(t*.8+i);const w=hh*W/H;Object.assign(KD,{left:-w/2,right:w/2,top:hh/2,bottom:-hh/2});KD.updateProjectionMatrix();KD.position.copy(_vk).addScaledVector(ARAH,300);KD.lookAt(_vk);
-    RD.render(SD,KD);K.x.drawImage(RD.domElement,0,(H-W)/2,W,W,0,0,380,380);});return true;}
+    RD.render(SD,KD);K.x.drawImage(RD.domElement,0,(H-W)/2,W,W,0,0,380,380);});LALU.forEach((L,i)=>L.o.visible=visL[i]);return true;}
 
 /* ---------- jejak lokasi ---------- */
-const JEJAK=[[0,'<span class="jam">06.45 WIB</span> · <b>RUMAH WARGA</b>'],[4.9,'RUMAH WARGA › <b>PABRIK</b>'],[11.2,'PABRIK › <b>KAWASAN INDUSTRI</b>'],[29.5,'KAWASAN › <b>KAMPUNG SEKITAR</b>'],[40.6,'KAMPUNG › <b>PABRIK</b>'],[46.3,'PABRIK › <b>PASAR GLOBAL</b>'],[49.8,'PASAR GLOBAL › <b>RUMAH WARGA</b>'],[53.3,'<b>INDONESIA</b>']];
+const JEJAK=[[0,'<span class="jam">06.45 WIB</span> · <b>RUMAH WARGA</b>'],[4.9,'RUMAH WARGA › <b>PABRIK</b>'],[11.2,'PABRIK › <b>KAWASAN INDUSTRI</b>'],[29.5,'KAWASAN › <b>KAMPUNG SEKITAR</b>'],[40.6,'KAMPUNG › <b>PABRIK</b>'],[46.3,'PABRIK › <b>PASAR GLOBAL</b>'],[49.8,'PASAR GLOBAL › <b>RUMAH WARGA</b>'],[53.3,'RUMAH WARGA › <b>KAWASAN INDUSTRI</b>'],[65.9,'<b>INDONESIA</b>']];
 
 /* ---------- partikel: uap nasi, asap cerobong, percikan las ---------- */
 const UAP=[];RUMAH.uap.forEach((p,j)=>{for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:tAsap,transparent:true,depthWrite:false,opacity:.5}));SD.add(m);UAP.push({m,p,ph:(i/5+hash(j))%1});}});
@@ -719,18 +734,19 @@ function gerakBenang(t){const[a,b]=WAKTU.benang;BENANG.forEach((B,i)=>{const s=a
 
 /* ---------- 9. SCENE ---------- */
 const SCENE={dur:W2.dur,
-  muat:()=>new Promise(r=>{const i=$('#logo');if(i.complete)r();else{i.onload=r;i.onerror=r;}}),
+  muat:()=>Promise.all(['#logo','#fotoMenteri'].map(q=>new Promise(r=>{const i=$(q);if(i.complete)r();else{i.onload=r;i.onerror=r;}}))),
   sub:{font:"900 66px 'Archivo'",warna:'#ffffff',aksen:PAL.tb,y:.755,maks:4,kunci:['industri','makanan','pakaian','kendaraan']},
   audio:{vo:[{src:'assets/audio/vo-01.mp3',at:VO1,teks:'Pernahkah kita berpikir? Hampir semua yang kita gunakan setiap hari, ada industri di baliknya. Dari makanan di meja makan, pakaian yang kita kenakan, hingga kendaraan yang kita gunakan.'},
       {src:'assets/audio/vo-02.mp3',at:A2,teks:'Industri pengolahan menjadi salah satu tulang punggung ekonomi Indonesia. Kontribusinya mencapai sekitar sembilan belas persen terhadap Produk Domestik Bruto. Industri juga menjadi penggerak investasi, ekspor, dan jutaan lapangan pekerjaan.'},
       {src:'assets/audio/vo-03.mp3',at:A3,teks:'Tetapi angka-angka itu bukan sekadar statistik. Artinya, lebih banyak kesempatan kerja, UMKM yang tumbuh, hasil pertanian yang terserap, dan ekonomi daerah yang bergerak.'},
       {src:'assets/audio/vo-04.mp3',at:A4,teks:'Tantangannya adalah bagaimana industri semakin produktif, inovatif, ramah lingkungan, dan mampu bersaing di pasar global. Dengan satu tujuan: nilai tambahnya harus kembali kepada rakyat.'},
+      {src:'assets/audio/vo-04b.mp3',at:A4B,teks:'Untuk itu, Menteri Perindustrian M. Sarmuji mendorong Kemenperin menjadi akselerator industri: mempercepat kawasan industri sebagai Proyek Strategis Nasional, dan hilirisasi hingga produk jadi.'},
       {src:'assets/audio/vo-05.mp3',at:A5,teks:'Karena industri yang kuat bukan hanya tentang besarnya produksi. Tetapi tentang pekerjaan, kesejahteraan, dan masa depan bangsa. Industri Indonesia tumbuh, rakyat harus ikut maju!'}],
     sfx:[{src:'assets/audio/sfx-teks-muncul.mp3',at:.35,vol:.25},{src:'assets/audio/sfx-swoosh-naik.mp3',at:4.4,vol:.3},{src:'assets/audio/sfx-whoosh-berat.mp3',at:11.0,vol:.32},
       {src:'assets/audio/sfx-counter-angka.mp3',at:18.6,vol:.3},{src:'assets/audio/sfx-pop-gelembung.mp3',at:23.6,vol:.2},{src:'assets/audio/sfx-pop-gelembung.mp3',at:24.8,vol:.2},{src:'assets/audio/sfx-pop-gelembung.mp3',at:26.6,vol:.2},
       {src:'assets/audio/sfx-whoosh-cepat.mp3',at:27.65,vol:.3},{src:'assets/audio/sfx-swoosh-turun.mp3',at:39.6,vol:.28},{src:'assets/audio/sfx-dentum.mp3',at:45.85,vol:.32},
-      {src:'assets/audio/sfx-swoosh-naik.mp3',at:46.15,vol:.22},{src:'assets/audio/sfx-whoosh-berat.mp3',at:52.5,vol:.26},{src:'assets/audio/sfx-pop-ganda.mp3',at:57.55,vol:.2},
-      {src:'assets/audio/sfx-riser-panjang.mp3',at:61.6,vol:.2},{src:'assets/audio/sfx-impact-sinematik.mp3',at:64.85,vol:.38},{src:'assets/audio/sfx-logo-sting.mp3',at:65.4,vol:.45}],music:null},
+      {src:'assets/audio/sfx-swoosh-naik.mp3',at:46.15,vol:.22},{src:'assets/audio/sfx-whoosh-berat.mp3',at:52.5,vol:.26},{src:'assets/audio/sfx-teks-muncul.mp3',at:54.05,vol:.25},{src:'assets/audio/sfx-swoosh-naik.mp3',at:57.3,vol:.24},{src:'assets/audio/sfx-pop-gelembung.mp3',at:59.1,vol:.2},{src:'assets/audio/sfx-pop-gelembung.mp3',at:62.7,vol:.2},{src:'assets/audio/sfx-whoosh-cepat.mp3',at:65.2,vol:.26},{src:'assets/audio/sfx-pop-ganda.mp3',at:70.15,vol:.2},
+      {src:'assets/audio/sfx-riser-panjang.mp3',at:74.2,vol:.2},{src:'assets/audio/sfx-impact-sinematik.mp3',at:77.45,vol:.38},{src:'assets/audio/sfx-logo-sting.mp3',at:78.0,vol:.45}],music:null},
   build(tl){wIn(tl,$('#judul'),WAKTU.judul[0],{st:.06});wOut(tl,$('#judul'),WAKTU.judul[1]);
     $$('#rumus div').forEach((d,i)=>{wIn(tl,d,W2.rumus[i],{st:.05});wOut(tl,d,W2.rumusHabis+i*.05);});
     $$('#nilaiKata div').forEach((d,i)=>{wIn(tl,d,W2.nilai[i],{st:.05,x:-30,y:0});wOut(tl,d,W2.nilaiHabis+i*.05);});
@@ -746,9 +762,16 @@ const SCENE={dur:W2.dur,
     {const[a,b]=W2.angka,k=sstep(a,a+.5,t)*(1-sstep(b-.4,b,t)),n=E.out(seg(t,...W2.hitung));$('#angka').style.opacity=k;
      $('#angka').style.transform=`translateY(${(1-sstep(a,a+.6,t))*40}px)`;$('#nAngka').textContent=Math.round(19*n);
      const L=2*Math.PI*270;$('#cincin').setAttribute('stroke-dasharray',L);$('#cincin').setAttribute('stroke-dashoffset',L*(1-.19*n));}
+    // adegan akselerator: M. Sarmuji
+    {const[a,b]=W2.menteri,k=sstep(a,a+.5,t)*(1-sstep(b,b+.5,t));const M=$('#menteri');M.style.opacity=k;M.style.display=k>0?'block':'none';
+     if(k>0){const f=E.back(seg(t,W2.foto,W2.foto+.6));$('#menteri .foto').style.opacity=Math.min(1,f*2);$('#menteri .foto').style.transform=`scale(${lerp(.7,1,f)}) translateY(${-6*Math.sin(t*.9)}px)`;
+      $('#menteri .kep').style.opacity=sstep(a+.1,a+.6,t);
+      const n=E.out(seg(t,W2.nama,W2.nama+.5));$('#menteri .nama').style.opacity=n;$('#menteri .nama').style.transform=`translateY(${(1-n)*30}px)`;$('#menteri .jab').style.opacity=sstep(W2.nama+.25,W2.nama+.8,t);
+      const x=E.back(seg(t,W2.aksel,W2.aksel+.5));$('#menteri .aks').style.opacity=Math.min(1,x*2);$('#menteri .aks').style.transform=`scale(${lerp(.6,1,x)})`;
+      W2.poin.forEach((p,i)=>{const u=E.out(seg(t,p,p+.5)),el=$('#menteri .p'+(i+1));el.style.opacity=u;el.style.transform=`translateX(${(1-u)*-40}px)`;});}}
     // penutup: layar krem + logo
-    {const[a,b]=W2.akhir,k=E.io(seg(t,a,b));$('#akhir').style.opacity=k;const lg=E.out(seg(t,65.5,66.6));
-     $('#logo').style.clipPath=`inset(0 ${100-lg*100}% 0 0)`;$('#logo').style.transform=`scale(${lerp(.94,1,lg)})`;$('.garis').style.transform=`scaleX(${E.io(seg(t,66.2,67.0))})`;
-     $('#akhir .src').style.opacity=sstep(66.6,67.2,t);$('#tutup').style.opacity=1-sstep(a,a+.4,t);$('#jejak').style.opacity=1-sstep(a,a+.4,t);}
+    {const[a,b]=W2.akhir,k=E.io(seg(t,a,b));$('#akhir').style.opacity=k;const lg=E.out(seg(t,78.1,79.2));
+     $('#logo').style.clipPath=`inset(0 ${100-lg*100}% 0 0)`;$('#logo').style.transform=`scale(${lerp(.94,1,lg)})`;$('.garis').style.transform=`scaleX(${E.io(seg(t,78.8,79.6))})`;
+     $('#akhir .src').style.opacity=sstep(79.2,79.8,t);$('#tutup').style.opacity=1-sstep(a,a+.4,t);$('#jejak').style.opacity=1-sstep(a,a+.4,t);}
     let j=JEJAK[0][1];JEJAK.forEach(([s,x])=>{if(t>=s)j=x;});$('#jejak').innerHTML=j;
   }};
