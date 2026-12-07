@@ -174,8 +174,9 @@ const PAL={langit:['#f3d9b8','#f6e9d6','#e9d6b6'],alir:'#62e3ea',alir3d:'#14c8d6
 {const s=document.documentElement.style;[['--l1',PAL.langit[0]],['--l2',PAL.langit[1]],['--l3',PAL.langit[2]],['--alir',PAL.alir],['--aks',PAL.aks],['--tb',PAL.tb],['--ta',PAL.ta]].forEach(([k,v])=>s.setProperty(k,v));}
 
 /* ---------- 8. JADWAL (detik) — satu tempat ---------- */
-const WAKTU={judul:[.35,4.05],produk:[1.95,2.35,2.75,3.15],produkHabis:3.95,benang:[4.05,5.35],atap:[4.55,5.75],
-  lini:[[5.65,7.05],[7.05,8.45],[8.45,9.55]],kawasan:[9.15,10.5],dur:10.5};
+const VO1=.3;   // VO adegan 1 mulai
+const WAKTU={judul:[.35,4.35],produk:[2.15,2.55,2.95,3.35],produkHabis:4.4,benang:[4.45,5.9],atap:[5.0,6.2],
+  lini:[[6.6,8.1],[8.15,9.7],[10.05,11.2]],kawasan:[11.0,12.6],dur:12.6};
 
 /* ---------- 1. ALAT 3D ---------- */
 const C=h=>new THREE.Color(h).convertSRGBToLinear(),DEG=Math.PI/180;
@@ -529,7 +530,7 @@ benang([[15.6,1.3,7.4],[14,6.0,1],[4,9.5,-8],[-4,7.0,-16],[-9.5,1.6,L3z]]);
 /* ---------- 7. KAMERA (ortografik dari pojok) ---------- */
 const AZ_D=47*DEG,EL_D=30*DEG,ARAH=new THREE.Vector3(Math.sin(AZ_D)*Math.cos(EL_D),Math.sin(EL_D),Math.cos(AZ_D)*Math.cos(EL_D));
 // [detik, [target x,y,z], tinggi bingkai]. tinggi kecil = dekat
-const KD_KUNCI=[[0,[6.3,1.0,7.6],7.2],[1.85,[6.9,1.0,8.1],10.5],[3.95,[9.6,1.2,9.6],25],[5.5,[-11.5,2.2,-11.5],33],[9.1,[-14.2,1.5,-14.6],26.5],[10.5,[-30,3,-30],82]];
+const KD_KUNCI=[[0,[6.3,1.0,7.6],7.2],[2.05,[6.9,1.0,8.1],10.5],[4.4,[9.6,1.2,9.6],25],[6.1,[-11.5,2.2,-11.5],33],[11.0,[-14.2,1.5,-14.6],26.5],[12.6,[-30,3,-30],82]];
 const halus=k=>k*k*k*(k*(k*6-15)+10),_v=new THREE.Vector3();
 function cariKunci(K,t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;return[K[i],K[i+1],K[i]===K[i+1]?1:clamp((t-K[i][0])/(K[i+1][0]-K[i][0]))];}
 // gerak antar-kunci: ease-in-out lembut, tapi tidak berhenti total di kunci tengah (campur linear 35%)
@@ -563,7 +564,7 @@ tanda({big:1,t:'Pakaian',s:'lini jahit garmen',p:[-16,1.2,L2z],o:[-40,-170],a:LB
 tanda({big:1,am:1,t:'Kendaraan',s:'lini perakitan motor',p:[-13,2.4,L3z-1.0],o:[40,-200],a:LC[0],b:WAKTU.kawasan[0]+.6});
 
 /* ---------- jejak lokasi ---------- */
-const JEJAK=[[0,'<span class="jam">06.45 WIB</span> · <b>RUMAH WARGA</b>'],[4.4,'RUMAH WARGA › <b>PABRIK</b>'],[9.3,'PABRIK › <b>KAWASAN INDUSTRI</b>']];
+const JEJAK=[[0,'<span class="jam">06.45 WIB</span> · <b>RUMAH WARGA</b>'],[4.9,'RUMAH WARGA › <b>PABRIK</b>'],[11.2,'PABRIK › <b>KAWASAN INDUSTRI</b>']];
 
 /* ---------- partikel: uap nasi, asap cerobong, percikan las ---------- */
 const UAP=[];RUMAH.uap.forEach((p,j)=>{for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:tAsap,transparent:true,depthWrite:false,opacity:.5}));SD.add(m);UAP.push({m,p,ph:(i/5+hash(j))%1});}});
@@ -586,18 +587,15 @@ function gerakPabrik(t){
   const ka=E.io(seg(t,...WAKTU.atap));PAB.atap.position.y=ka*9;PAB.atap.visible=ka<.98;PAB.atapM.forEach(m=>{m.transparent=true;m.opacity=1-sstep(.35,.95,ka);});}
 function gerakLalu(t){LALU.forEach(L=>{const p=((t*L.v/110+L.ph)%1)*110;if(L.sumbu==='x'){L.o.position.set(L.arah>0?BX0+p:BX1-p,L.o.position.y,L.z);}else{L.o.position.set(L.x,L.o.position.y,L.arah>0?BZ0+p:Math.min(-5,BZ1-p));}
   L.o.visible=!(L.sumbu==='x'&&L.o.position.x>16)&&!(L.sumbu==='z'&&L.o.position.z>-4.5);});}
-function gerakBenang(t){const[a,b]=WAKTU.benang;BENANG.forEach((B,i)=>{const s=a+i*.12,isi=E.io(seg(t,s,b+i*.05)),hl=lerp(1,.28,sstep(5.6,6.4,t))*(1-sstep(8.9,9.6,t));
+function gerakBenang(t){const[a,b]=WAKTU.benang;BENANG.forEach((B,i)=>{const s=a+i*.12,isi=E.io(seg(t,s,b+i*.05)),hl=lerp(1,.28,sstep(6.3,7.1,t))*(1-sstep(10.6,11.3,t));
   B.g.setDrawRange(0,Math.floor(isi*120)*8*6);B.hal.geometry.setDrawRange(0,Math.floor(isi*120)*8*6);const vis=isi>0&&hl>0;B.o.visible=B.hal.visible=vis;
   B.m.opacity=hl;B.hal.material.opacity=.18*hl;B.tx.offset.x=-t*1.6;B.kep.visible=isi>0&&isi<1;if(B.kep.visible)B.kep.position.copy(B.kurva.getPoint(isi));});}
 
 /* ---------- 9. SCENE ---------- */
 const SCENE={dur:WAKTU.dur,
-  // perkiraan waktu kata VO adegan 1 (diganti kata.js setelah suara dibuat)
-  kata:[['Pernahkah',.3,.8],['kita',.82,1.0],['berpikir?',1.02,1.6],['Hampir',1.9,2.2],['semua',2.22,2.5],['yang',2.52,2.65],['kita',2.67,2.85],['gunakan',2.87,3.3],['setiap',3.32,3.6],['hari,',3.62,3.95],
-    ['ada',4.05,4.2],['industri',4.22,4.7],['di',4.72,4.8],['baliknya.',4.82,5.3],['Dari',5.6,5.75],['makanan',5.77,6.2],['di',6.22,6.3],['meja',6.32,6.55],['makan,',6.57,6.95],
-    ['pakaian',7.1,7.5],['yang',7.52,7.62],['kita',7.64,7.8],['kenakan,',7.82,8.25],['hingga',8.4,8.65],['kendaraan',8.67,9.15],['yang',9.17,9.27],['kita',9.29,9.45],['gunakan.',9.47,10.0]].map(([w,t0,t1])=>({w,t0,t1})),
   sub:{font:"900 66px 'Archivo'",warna:'#ffffff',aksen:PAL.tb,y:.755,maks:4,kunci:['industri','makanan','pakaian','kendaraan']},
-  audio:{vo:[],sfx:[],music:null},
+  audio:{vo:[{src:'assets/audio/vo-01.mp3',at:VO1,teks:'Pernahkah kita berpikir? Hampir semua yang kita gunakan setiap hari, ada industri di baliknya. Dari makanan di meja makan, pakaian yang kita kenakan, hingga kendaraan yang kita gunakan.'}],
+    sfx:[{src:'assets/audio/sfx-teks-muncul.mp3',at:.35,vol:.25},{src:'assets/audio/sfx-swoosh-naik.mp3',at:4.4,vol:.3},{src:'assets/audio/sfx-whoosh-berat.mp3',at:11.0,vol:.32}],music:null},
   build(tl){wIn(tl,$('#judul'),WAKTU.judul[0],{st:.06});wOut(tl,$('#judul'),WAKTU.judul[1]);},
   frame(t){
     kameraDunia(t);gerakOrang(t);gerakPabrik(t);gerakLalu(t);gerakBenang(t);partikel(t);
