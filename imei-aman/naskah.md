@@ -1,7 +1,7 @@
 # Naskah · IMEI Aman (±60 dtk)
 
 Satu narator: MAS BAYU · suara Danu (ZwKdGQpDX44fTLkLbPzv) · model eleven_v4 · flow qkQSaVfPcpMoxiUjARrq
-Suara 1–9 lengkap. Semua adegan sudah dibangun (62,2 dtk) + efek suara; menunggu cuplikan 8 detik disetujui sebelum render penuh. Ucapan IMEI satu kata: ke ElevenLabs tulis "imeinya" / "imey" (bukan IMEI-nya / imei-nya, itu dieja); subtitle tetap IMEI.
+Suara 1–9 lengkap. Semua adegan sudah dibangun (62,2 dtk) + efek suara; sudah dirender penuh ke imei-aman.mp4. Ucapan IMEI satu kata: ke ElevenLabs tulis "imeinya" / "imey" (bukan IMEI-nya / imei-nya, itu dieja); subtitle tetap IMEI.
 
 | # | Adegan (yang terlihat) | Kalimat VO | Durasi |
 |---|---|---|---|
